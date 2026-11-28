@@ -83,8 +83,7 @@ resource "aws_iam_role_policy_attachment" "logs" {
   policy_arn = aws_iam_policy.logs.arn
 }
 
-# First step of removing AdministratorAccess: attach the scoped policy alongside it.
-# Keep the AdministratorAccess attachment until a plan with this policy alone succeeds.
+# Scoped permissions for Terraform deployments via GitHub Actions.
 data "aws_iam_policy_document" "github_tf" {
   statement {
     sid = "TerraformStateBucket"
@@ -202,11 +201,6 @@ resource "aws_iam_policy" "github_tf" {
   policy = data.aws_iam_policy_document.github_tf.json
 
   tags = var.tags
-}
-
-resource "aws_iam_role_policy_attachment" "github_tf" {
-  role       = aws_iam_role.github.name
-  policy_arn = "arn:aws:iam::aws:policy/AdministratorAccess"
 }
 
 resource "aws_iam_role_policy_attachment" "github_tf_scoped" {

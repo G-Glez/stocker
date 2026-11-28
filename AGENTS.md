@@ -43,7 +43,7 @@ All commands are run with `make` (see `make help`).
 
 ## CI/CD
 
-`.github/workflows/deploy.yml`: push to `main` or `workflow_dispatch` (dev/prod), OIDC, Lambda build and `terraform apply`.
+`.github/workflows/deploy.yml`: manual `workflow_dispatch` (dev/prod), OIDC, Lambda build and `terraform apply`.
 Required secret: `AWS_ACCOUNT_ID`.
 
 ## Conventions
